@@ -1,0 +1,258 @@
+{
+  "verifier": "python_stdlib_exact_cuboids",
+  "analytical_box_edges_checked": 459485,
+  "lean_witness_sync_verified": true,
+  "sat_and_dual_lrat_executed": true,
+  "witnesses": [
+    {
+      "name": "witness_4_2_1_m1_142",
+      "dims": [
+        4,
+        2,
+        1
+      ],
+      "vertices": 142,
+      "edges": 672,
+      "max_clique": 4,
+      "k_unsat": 5,
+      "pure_cnf": true,
+      "cnf_vars": 710,
+      "cnf_clauses": 3502,
+      "cnf_sha256": "db75bf990107e769fa2276e66661625b2d6620f19e56a9454c9009e4964a1ae5",
+      "dual_lrat_verified": true,
+      "vertex_critical_deletions_verified": 142
+    },
+    {
+      "name": "witness_3_3_1_m1_119",
+      "dims": [
+        3,
+        3,
+        1
+      ],
+      "vertices": 119,
+      "edges": 541,
+      "max_clique": 4,
+      "k_unsat": 5,
+      "pure_cnf": true,
+      "cnf_vars": 595,
+      "cnf_clauses": 2824,
+      "cnf_sha256": "a23237da2edb96336eaaf5131a58753cd4346a3cb67cf6043066bbc8ee3e6ea1",
+      "dual_lrat_verified": true,
+      "vertex_critical_deletions_verified": 119
+    }
+  ],
+  "obstructions": [
+    {
+      "name": "OBS_CC1_311_5x2x2_k3",
+      "dims": [
+        3,
+        1,
+        1
+      ],
+      "mode": 1,
+      "box": [
+        5,
+        2,
+        2
+      ],
+      "vertices": 20,
+      "edges": 84,
+      "k_unsat": 3,
+      "pure_cnf": true,
+      "clique_size": 0,
+      "clique_verts": [],
+      "cnf_vars": 60,
+      "cnf_clauses": 272,
+      "cnf_sha256": "1c33a926ca4d67f7e0631832a2ab248c30af5e75cfb600a1b2c2a5b74e740640",
+      "dual_lrat_verified": true
+    },
+    {
+      "name": "OBS_CC1_221_4x4x2_k4",
+      "dims": [
+        2,
+        2,
+        1
+      ],
+      "mode": 1,
+      "box": [
+        4,
+        4,
+        2
+      ],
+      "vertices": 32,
+      "edges": 180,
+      "k_unsat": 4,
+      "pure_cnf": true,
+      "clique_size": 0,
+      "clique_verts": [],
+      "cnf_vars": 128,
+      "cnf_clauses": 752,
+      "cnf_sha256": "9eb55e199c8e7547ab4574a53addd6eb8873065896d724ebbbfcb24ba58d206d",
+      "dual_lrat_verified": true
+    },
+    {
+      "name": "OBS_CC1_321_6x4x2_k5",
+      "dims": [
+        3,
+        2,
+        1
+      ],
+      "mode": 1,
+      "box": [
+        6,
+        4,
+        2
+      ],
+      "vertices": 48,
+      "edges": 396,
+      "k_unsat": 5,
+      "pure_cnf": true,
+      "clique_size": 0,
+      "clique_verts": [],
+      "cnf_vars": 240,
+      "cnf_clauses": 2028,
+      "cnf_sha256": "b85bd8440ec392f3a303d8c780af0e095e1da5845eb4a7a1b47a54f4ffff1da7",
+      "dual_lrat_verified": true
+    },
+    {
+      "name": "OBS_CC1_331_6x6x2_k6",
+      "dims": [
+        3,
+        3,
+        1
+      ],
+      "mode": 1,
+      "box": [
+        6,
+        6,
+        2
+      ],
+      "vertices": 72,
+      "edges": 864,
+      "k_unsat": 6,
+      "pure_cnf": false,
+      "clique_size": 4,
+      "clique_verts": [
+        0,
+        29,
+        30,
+        36
+      ],
+      "cnf_vars": 432,
+      "cnf_clauses": 5260,
+      "cnf_sha256": "3b037fc6da8ddf9e1d823e17ee1a78550682ee74f5252f72cf8cfbd6224a9951",
+      "dual_lrat_verified": true
+    },
+    {
+      "name": "OBS_CC1_431_8x6x2_k6",
+      "dims": [
+        4,
+        3,
+        1
+      ],
+      "mode": 1,
+      "box": [
+        8,
+        6,
+        2
+      ],
+      "vertices": 96,
+      "edges": 1512,
+      "k_unsat": 6,
+      "pure_cnf": false,
+      "clique_size": 4,
+      "clique_verts": [
+        0,
+        41,
+        42,
+        48
+      ],
+      "cnf_vars": 576,
+      "cnf_clauses": 9172,
+      "cnf_sha256": "538503e67ff9fd5baab9bc01cdd6f1c760c7c5d16ade6348147d7297df9baa1c",
+      "dual_lrat_verified": true
+    },
+    {
+      "name": "OBS_CC1_551_10x10x2_k7",
+      "dims": [
+        5,
+        5,
+        1
+      ],
+      "mode": 1,
+      "box": [
+        10,
+        10,
+        2
+      ],
+      "vertices": 200,
+      "edges": 6300,
+      "k_unsat": 7,
+      "pure_cnf": false,
+      "clique_size": 4,
+      "clique_verts": [
+        0,
+        89,
+        90,
+        100
+      ],
+      "cnf_vars": 1400,
+      "cnf_clauses": 44304,
+      "cnf_sha256": "509796a5706b65b20cdd78834028ff4bc809cb47c4466611c53d029b78abafcd",
+      "dual_lrat_verified": true
+    },
+    {
+      "name": "OBS_CC2_311_4x4x2_k5",
+      "dims": [
+        3,
+        1,
+        1
+      ],
+      "mode": 2,
+      "box": [
+        4,
+        4,
+        2
+      ],
+      "vertices": 64,
+      "edges": 602,
+      "k_unsat": 5,
+      "pure_cnf": true,
+      "clique_size": 0,
+      "clique_verts": [],
+      "cnf_vars": 320,
+      "cnf_clauses": 3074,
+      "cnf_sha256": "b6ef1dd77d5fa70e83d759345cae423b786e5661b90f97b6cdd9cbb3360eddd4",
+      "dual_lrat_verified": true
+    },
+    {
+      "name": "OBS_CC2_212_4x4x4_k6",
+      "dims": [
+        2,
+        1,
+        2
+      ],
+      "mode": 2,
+      "box": [
+        4,
+        4,
+        4
+      ],
+      "vertices": 128,
+      "edges": 1816,
+      "k_unsat": 6,
+      "pure_cnf": false,
+      "clique_size": 4,
+      "clique_verts": [
+        0,
+        42,
+        12,
+        5
+      ],
+      "cnf_vars": 768,
+      "cnf_clauses": 11028,
+      "cnf_sha256": "a48725118f9d02156246cbcd632fbacbaaf45dcbfc4b92dc5e6a5e57dfb5401e",
+      "dual_lrat_verified": true
+    }
+  ]
+}

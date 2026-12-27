@@ -1,0 +1,10 @@
+name = "CuboidChromaticCert"
+version = "1.0.0"
+defaultTargets = ["CuboidChromaticCert"]
+
+[leanOptions]
+autoImplicit = false
+warningAsError = true
+
+[[lean_lib]]
+name = "CuboidChromaticCert"

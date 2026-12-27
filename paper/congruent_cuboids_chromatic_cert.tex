@@ -1,0 +1,525 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.35cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\emergencystretch=1.5em
+\usepackage[hidelinks]{hyperref}
+\def\UrlBreaks{\do\/\do-\do_}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathcal{CC}}
+\newcommand{\CG}{\mathcal{CG}}
+\newcommand{\nv}{\mathsf{n}}
+
+\title{Universal Slab-Planarity Bounds, Complete Inherited-Coloring\\
+Classification, 2-Adic Uniformity, and Fractional and Critical\\
+Chromatic Certificates for Contact Graphs of Congruent Cuboids}
+
+\author{Anders Houlberg\\
+\small Ainders Math Lab, Copenhagen, Denmark\\
+\small ORCID: \texttt{0009-0001-5943-3957} \quad Email: \texttt{anders@ainders.dk}}
+
+\date{December 27, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Eilers, Johansen, Rasmussen, and Thomassen (\texttt{arXiv:2512.19080}, December~2025) initiated the study of the chromatic numbers $\chi_\bullet([a,b,c])$ ($\bullet \in \{1,2,3\}$) of face-contact graphs of mutually congruent integer-sized axis-parallel cuboids in $\RR^3$, establishing global upper bounds $\chi_1 \le 8$, $\chi_2 \le 16$, $\chi_3 \le 48$ alongside periodic inherited-coloring bounds and four highlighted open questions (Questions~6.1--6.4).
+Building on~\cite{Eilers2025} and on the author's earlier machine-checked release~\cite{Houlberg2026} (\texttt{doi:10.5281/zenodo.25623850}, December~25, 2026, which already settled Question~6.2 by establishing $\chi_1([4,2,1]) = 6$ via a $178$-cuboid configuration and proved $\chi_1([3,3,1]) \ge 6$ via a $112$-cuboid configuration), this work establishes five structural and analytical results together with tighter vertex-critical witness certificates:
+\begin{enumerate}[label=(\arabic*),nosep]
+  \item \textbf{Complete Inherited-Coloring Classification:} We determine the exact chromatic number $\chi(\overline{\CC_1([a,b,1])})$ of the infinite inherited face-contact graph for \emph{all} $a \ge b \ge 1$, proving exact values $\{2,3,4,5,6,7,8\}$ across all seven color-count regimes via eight Lean-proved periodic formulas, a Lean-proved rescaling monotonicity embedding, and dual-LRAT finite obstructions, plus mode-$2$ obstructions $\chi(\overline{\CC_2([3,1,1])}) \ge 6$ and $\chi(\overline{\CC_2([2,1,2])}) \ge 7$.
+  \item \textbf{Universal Finite-Configuration Slab-Planarity Bounds (4CT-Conditional):} Partitioning any finite interior-disjoint configuration of equal-height cuboids by horizontal slab index $j = \lfloor z/c \rfloor$ reduces each slab to a planar side-contact graph of interior-disjoint integer axis-parallel rectangles while separating distinct same-parity slabs by a strict vertical gap $\ge 1$. Parameterized explicitly in Lean~4 on \texttt{PlanarRect4Colorable} (which bundles both planarity of integer rectangle side-contact graphs and the Four Color Theorem, 4CT; neither is kernel-checked), we obtain universal finite-configuration bounds for \emph{every} $(a,b,c) \in \ZZ_{>0}^3$: $\chi_2([a,b,c]) \le 8$ (halving the global upper bound of Theorem~4.3(d) in~\cite{Eilers2025}: $16 \to 8$, extending special cases such as $c=1$ in Theorem~4.3(b) and odd $a,b$ in Theorem~4.3(c)), $\chi_3([a,b,c]) \le 24$ (halving the global upper bound of~\cite{Eilers2025}: $48 \to 24$, extending $c=1$ in Proposition~5.2(d)), and $\chi_3([a,b,c]) \le 16$ whenever $|\{a,b,c\}| \le 2$ (improving Proposition~5.2(e): $24 \to 16$, while Proposition~5.2(c) already yields $\chi_3([a,1,1]) \le 12$).
+  \item \textbf{4CT-Free Inherited 2-Adic Uniformity and Infinite-Family Bounds:} In contrast to slab-planarity---which requires pairwise interior disjointness and 4CT---we establish elementary, 4CT-free, $O(1)$ local \emph{inherited} colorings on the full infinite graph $\overline{\CC_\bullet}$ (where overlapping cuboids coexist). Extending Corollary~5.4 and Theorem~4.3(c) of~\cite{Eilers2025} from odd sides ($v_2 = 0$) to arbitrary equal $2$-adic valuation $v_2 = r \ge 0$, any collection of (not necessarily congruent) cuboids with equal $v_2$ on all sides is $8$-colorable; hence $v_2(a)=v_2(b) \implies \chi(\overline{\CC_2([a,b,c])}) \le 8$ (density $1/3$, $1/12$ new for $r \ge 1$), $v_2(a)=v_2(b)=v_2(c) \implies \chi(\overline{\CC_3([a,b,c])}) \le 8$ (density $1/7$, $1/56$ new for $r \ge 1$---for non-cubes, beating the universal $24$- and $16$-color finite-configuration bounds by $3\times$ and $2\times$), and at least two equal $v_2$ gives $\chi(\overline{\CC_3([a,b,c])}) \le 24$ (density $5/7$, $3/14$ beyond Theorem~4.3(c) + Lemma~2.2(c), recovering $[2,3,25]$ at $r=0$). Likewise, an explicit King-graph even-cell coloring gives $\chi(\overline{\CC_2([2,1,c])}) \le 8$ for all $c \ge 1$ without 4CT.
+  \item \textbf{Fractional Chromatic Number Bound for Cubes:} Via the face-centered cubic lattice $\Lambda = \langle(3,3,0),(3,0,3),(0,3,3)\rangle$ and block $\{0,1\}^3$, we construct an explicit $8$-fold $54$-coloring of $\overline{\CC_1([2,2,2])}$ (kernel-checked in Lean~4), establishing $\chi_f(\overline{\CC_1([2,2,2])}) \le 27/4 = 6.75 < 7$.
+  \item \textbf{Tighter Vertex-Critical Witness for $\chi_1([4,2,1]) = 6$ and Alternative Critical Witness for $\chi_1([3,3,1]) \ge 6$:} We reduce the published $178$-cuboid witness of~\cite{Houlberg2026} for $\chi_1([4,2,1]) = 6$ to a $142$-cuboid, $672$-edge vertex-critical configuration (all $142/142$ deletions certified $5$-colorable), and supply an alternative $119$-cuboid, $541$-edge vertex-critical configuration for $\chi_1([3,3,1]) \ge 6$ (larger than the $112$-cuboid witness of~\cite{Houlberg2026}, with full $119/119$ deletion criticality certified). Both lower bounds use pure zero-symmetry-breaking LRAT refutations checked by two independent LRAT checkers.
+\end{enumerate}
+All enumerated certified claims---the slab-planarity reductions, 4CT-free analytical upper bounds, rescaling embeddings, explicit $8$-fold $54$-coloring, pure and clique-pinned CNF soundness bridges, Boolean-to-semantic contact equivalence, and witness $6$-colorings---are formalized in pure zero-Mathlib Lean~4.36.0 ($53$ audited headline theorems verified across three independent proof kernels in four runs), paired with separate C++17 and Python exact verifiers (including automated Lean-vs-data witness verification), independent dual LRAT checkers, and a $91$-control adversarial tamper suite.
+\end{abstract}
+
+\section{Introduction and Main Results}
+
+Contact graphs of axis-parallel cuboids in $\RR^3$ have been studied since the 2005 Study Group with Industry~\cite{Allwright2021}. When cuboids of arbitrary differing sizes are permitted, Reed and Allwright~\cite{ReedAllwright2008} and Magnant and Martin~\cite{MagnantMartin2011} showed that the chromatic number is unbounded, while Bessy, Gon\c{c}alves, and Sereni~\cite{BessyGoncalvesSereni2015} proved that layered configurations require at most and up to $8$ colors. Because these constructions rely essentially on repeated rescaling across many sizes, Eilers, Johansen, Rasmussen, and Thomassen~\cite{Eilers2025} recently initiated the study of contact graphs in which all cuboids are \emph{mutually congruent} with integer side lengths $[a,b,c]$ and integer roots in $\ZZ^3$.
+
+Under rotational freedom mode $\bullet \in \{1,2,3\}$---allowing translations only ($\bullet=1$), horizontal $90^\circ$ rotations ($\bullet=2$), or all six axis-aligned orientations ($\bullet=3$)---Eilers et~al.~\cite{Eilers2025} proved global upper bounds $\chi_1([a,b,c]) \le 8$, $\chi_2([a,b,c]) \le 16$, and $\chi_3([a,b,c]) \le 48$ (and $\chi_3 \le 24$ when $|\{a,b,c\}|=2$ or $c=1$), together with sharper bounds for plates ($c=1$) and odd-sided cuboids (Theorem~4.3(b)--(c), Proposition~5.2(c)--(d), and Corollary~5.4), and computer-discovered configurations reaching chromatic number $6$. They highlighted four open questions (Questions~6.1--6.4 of~\cite{Eilers2025}): whether $\chi_3([2,1,1])$ equals $5$ or $6$ (Question~6.1), whether $\chi_1([4,2,1])$ equals $5$ or $6$ (Question~6.2), whether $\chi_1([2,2,2])$ equals $6$ or lies in $\{7,8\}$ (Question~6.3), and whether $\chi_3([5,2,1])$ equals $6$ or lies in $\{7,\dots,24\}$ (Question~6.4).
+
+In a prior machine-checked release~\cite{Houlberg2026} (December~25, 2026; \texttt{doi:10.5281/zenodo.25623850}), the author already settled Question~6.2 by proving $\chi_1([4,2,1]) = 6$ via a $178$-cuboid mode-$1$ witness (hence $\chi_1([n,2,1]) = 6$ for all $n \ge 4$, leaving $[3,2,1]$ as the sole undecided $b=2$ plate), and established $\chi_1([3,3,1]) \ge 6$ (hence $\chi_2([3,3,1]) \ge 6$) via a $112$-cuboid mode-$1$ witness.
+
+The present work builds directly on~\cite{Eilers2025} and~\cite{Houlberg2026} with five structural and analytical advances---exact classification of the infinite inherited plate graphs $\overline{\CC_1([a,b,1])}$, a universal 4CT-conditional slab-planarity theorem halving Eilers et~al.'s global finite-configuration upper bounds ($\chi_2 \le 8$, $\chi_3 \le 24$, and $\chi_3 \le 16$ when $|\{a,b,c\}| \le 2$, holding uniformly for all $(a,b,c)$), elementary 4CT-free inherited $2$-adic uniformity bounds extending~\cite{Eilers2025} to all equal-$v_2$ even-side families, a 4CT-free inherited $8$-coloring of $\overline{\CC_2([2,1,c])}$, and an explicit $8$-fold $54$-coloring bounding $\chi_f(\overline{\CC_1([2,2,2])}) \le 27/4$---together with a strictly smaller vertex-critical witness for $\chi_1([4,2,1]) = 6$ ($178 \to 142$ cuboids) and an alternative vertex-critical witness for $\chi_1([3,3,1]) \ge 6$ ($119$ cuboids, larger than the $112$-cuboid witness of~\cite{Houlberg2026} but with exhaustive $119/119$ single-vertex deletion criticality certified). Table~\ref{tab:comparison} summarizes our contributions against both~\cite{Eilers2025} and~\cite{Houlberg2026}, carefully distinguishing finite-configuration bounds (on $\CG_\bullet$) from stronger inherited-graph bounds (on $\overline{\CC_\bullet}$).
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{4.9cm}>{\raggedright\arraybackslash}p{6.0cm}@{}}
+\toprule
+Quantity / Family & Prior State (\cite{Eilers2025}; \cite{Houlberg2026}) & Present Work (Certified) \\
+\midrule
+$\chi(\overline{\CC_1([a,b,1])})$, $a \ge b \ge 1$ & Exact for $(1,1)$, $(2,1)$, $(a{\ge}3,1)$, $(2,2)$, $(a{\ge}5,2)$ via~\cite{Eilers2025} and $(4,2)$ via~\cite{Houlberg2026}; matching inherited lower bounds previously missing: $(3,2)\in\{5,6\}$, $b\in\{3,4\}\in\{6,7\}$ (from $[3,3,1]$ in~\cite{Houlberg2026}), $b\ge 5\in\{6,7,8\}$ & \textbf{Exact classification} ($\{2,\dots,8\}$ across $7$ regimes / $8$ periodic formulas): new lower bounds at $(3,2)$, $b\in\{3,4\}$, $b\ge 5$, uniform rescaling theorem, and mode-$2$ obstructions (\texttt{OBS\_CC2\_311}, \texttt{OBS\_CC2\_212}) \\
+Global $\chi_2([a,b,c])$, $\chi_3([a,b,c])$ (finite configs, all $a,b,c$) & Global $\chi_2 \le 16$ (Thm.~4.3(d)), $\chi_3 \le 48$ (Prop.~5.2(f)), $\chi_3 \le 24$ for $|\{a,b,c\}|=2$ (Prop.~5.2(e)); special cases $\chi_2([a,b,1])\le 8$ (Thm.~4.3(b)), odd $a,b$ (Thm.~4.3(c)), $\chi_3([a,b,1])\le 24$ (Prop.~5.2(d)), $\chi_3([a,1,1])\le 12$ (Prop.~5.2(c))~\cite{Eilers2025} & \textbf{Universal slab-planarity (4CT):} halves global upper bounds to $\mathbf{\chi_2 \le 8}$ ($16\to 8$) and $\mathbf{\chi_3 \le 24}$ ($48\to 24$), and improves $|\{a,b,c\}|\le 2$ to $\mathbf{\chi_3 \le 16}$ ($24\to 16$) uniformly for all $(a,b,c)$ \\
+Non-congruent same-$v_2$ cuboids & $r=0$ only (odd sides, Cor.~5.4~\cite{Eilers2025}) & $\mathbf{\le 8}$ inherited (4CT-free) for \emph{all} $r \ge 0$ \\
+$\chi(\overline{\CC_2([a,b,c])})$, $v_2(a)=v_2(b)$ & $\le 8$ for $r=0$ (Thm.~4.3(c)~\cite{Eilers2025}, density $1/4$); finite $\chi_2\le 16$ / $\nv_2+1$ & $\mathbf{\le 8}$ \textbf{inherited, 4CT-free} for all $r \ge 0$ (density $1/3$; new $1/12$ for $r\ge 1$; cf.\ table p.~30 of~\cite{Eilers2025}: $\nv_2([6,2,2])+1=14$) \\
+$\chi(\overline{\CC_3([a,b,c])})$, equal $v_2$ & $\le 8$ for $r=0$ (Cor.~5.4~\cite{Eilers2025}, density $1/8$); finite $\chi_3\le 48$ / $\nv_3+1$ & $\mathbf{\le 8}$ \textbf{inherited, 4CT-free} for all $r \ge 0$ (density $1/7$; \textbf{new $1/56$} for $r\ge 1$; beats universal $24/16$ by $3\times/2\times$ for non-cubes, e.g.\ $[6,2,2]\colon 20\to 8$) \\
+$\chi(\overline{\CC_3([a,b,c])})$, $\ge 2$ equal $v_2$ & $\le 24$ for $\ge 2$ odd (Thm.~4.3(c)+Lem.~2.2(c)~\cite{Eilers2025}, density $1/2$, incl.\ $[2,3,25]$) & $\mathbf{\le 24}$ \textbf{inherited, 4CT-free} for all $r \ge 0$ (density $5/7$; $3/14$ beyond Thm.~4.3(c)+Lem.~2.2(c); $O(1)$ local formula on $\overline{\CC_3}$) \\
+$\chi(\overline{\CC_2([2,1,c])})$, all $c \ge 1$ & Finite $\chi_2 \le \nv_2([2,1,2])+1 = 9$ for $c\ge 2$~\cite{Eilers2025} & $\mathbf{\le 8}$ \textbf{inherited, 4CT-free} (King-graph formula; finite $\chi_2\le 8$ also via Thm.~\ref{thm:slab}) \\
+$\chi_f(\overline{\CC_1([2,2,2])})$ & $\le 8$ (integer octant bound~\cite{Eilers2025}) & $\mathbf{\le 27/4 = 6.75 < 7}$ (FCC-3 $8$-fold $54$-col.) \\
+$\chi_1([4,2,1])$ (Question~6.2) & $= 6$ via $178$-cuboid witness~\cite{Houlberg2026} (was $\{5,6\}$ in~\cite{Eilers2025}) & \textbf{Tighter critical witness:} $178 \to 142$ cuboids ($142/142$ deletions $5$-colorable) \\
+$\chi_1([3,3,1])$, $\chi_2([3,3,1])$ & $\in \{6,7\}$ via $112$-cuboid witness~\cite{Houlberg2026} (was $\{5,6,7\}$ in~\cite{Eilers2025}) & Alternative critical witness: $119$ cuboids (larger than $112$; $119/119$ deletions certified) \\
+\bottomrule
+\end{tabular}
+\caption{Comparison of our certified results against~\cite{Eilers2025} and the author's prior release~\cite{Houlberg2026} (\texttt{doi:10.5281/zenodo.25623850}), distinguishing 4CT-conditional finite-configuration bounds ($\CG_\bullet$) from 4CT-free inherited bounds ($\overline{\CC_\bullet}$).}
+\label{tab:comparison}
+\end{table}
+
+We now state our six main theorems precisely, leading with the complete inherited plate classification and the universal slab-planarity theorem, followed by the 4CT-free inherited bounds, the fractional cube bound, and our tighter and alternative vertex-critical witness certificates.
+
+\begin{theorem}[Complete Inherited-Coloring Classification for Plates]\label{thm:inherited}
+For all positive integers $a \ge b \ge 1$, the chromatic number of the infinite inherited face-contact graph $\overline{\CC_1([a,b,1])}$ is given exactly by
+\[
+  \chi\bigl(\overline{\CC_1([a,b,1])}\bigr) =
+  \begin{cases}
+    2 & \text{if } a = b = 1,\\
+    3 & \text{if } (a,b) = (2,1),\\
+    4 & \text{if } a \ge 3,\; b = 1,\\
+    5 & \text{if } (a,b) = (2,2),\\
+    6 & \text{if } a \ge 3,\; b = 2,\\
+    7 & \text{if } a \ge b,\; b \in \{3,4\},\\
+    8 & \text{if } a \ge b \ge 5.
+  \end{cases}
+\]
+Furthermore, in mode~$2$ we have the certified inherited lower bounds $\chi(\overline{\CC_2([3,1,1])}) \ge 6$ and $\chi(\overline{\CC_2([2,1,2])}) \ge 7$.
+\end{theorem}
+
+\begin{theorem}[Universal Finite-Configuration Slab-Planarity Bounds, 4CT-Conditional]\label{thm:slab}
+Assume that the side-contact graph of any finite pairwise interior-disjoint collection of integer axis-parallel rectangles is $4$-colorable (formalized explicitly as \texttt{PlanarRect4Colorable} in Lean~4, which bundles both planarity of integer rectangle side-contact graphs and the Four Color Theorem; neither step is kernel-checked, and integer rectangles suffice since all cuboid coordinates are integral). Then for all positive integers $a,b,c \ge 1$:
+\begin{enumerate}[label=(\alph*),nosep]
+  \item \emph{(Fixed-height non-congruent bound)} Any finite pairwise interior-disjoint collection of (not necessarily congruent) axis-parallel integer cuboids all having the same vertical height $c$ is properly $8$-colorable. This bound is sharp for non-congruent layered height-$1$ configurations by Bessy, Gon\c{c}alves, and Sereni~\cite{BessyGoncalvesSereni2015} (as cited in~\cite[Section~1.1]{Eilers2025}).
+  \item \emph{(Universal mode-$2$ bound)} $\chi_2([a,b,c]) \le 8$, halving the global upper bound of Theorem~4.3(d) in~\cite{Eilers2025} ($16 \to 8$) and extending the special cases $c=1$ (Theorem~4.3(b)) and both $a,b$ odd (Theorem~4.3(c)) to all $(a,b,c) \in \ZZ_{>0}^3$.
+  \item \emph{(Universal mode-$3$ bound)} $\chi_3([a,b,c]) \le 24$, halving the global upper bound of the Abstract and Proposition~5.2(f) in~\cite{Eilers2025} ($48 \to 24$) and extending $c=1$ (Proposition~5.2(d)) to all $(a,b,c) \in \ZZ_{>0}^3$.
+  \item \emph{(Two-distinct-dimensions mode-$3$ bound)} Whenever $|\{a,b,c\}| \le 2$ (i.e., $a=b$, $a=c$, or $b=c$), $\chi_3([a,b,c]) \le 16$, improving the global bound of Proposition~5.2(e) in~\cite{Eilers2025} ($24 \to 16$; note that Proposition~5.2(c) already yields $\chi_3([a,1,1]) \le 12$); when $a=b=c$, $\chi_3([a,a,a]) = \chi_1([a,a,a]) \le 8$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[4CT-Free Inherited 2-Adic Uniformity Bounds]\label{thm:twoadic}
+Let $v_2(n) = \max\{r \in \NN : 2^r \mid n\}$ denote the $2$-adic valuation of a positive integer $n$. Without invoking the Four Color Theorem or interior disjointness, explicit $O(1)$ local formulas yield:
+\begin{enumerate}[label=(\alph*),nosep]
+  \item \emph{(Non-congruent uniformity)} For every $r \in \NN$, any finite or infinite collection of integer cuboids (not necessarily congruent, possibly overlapping) whose side lengths all satisfy $v_2(a_i) = v_2(b_i) = v_2(c_i) = r$ is properly $8$-colorable (extending Corollary~5.4 of~\cite{Eilers2025} from $r=0$ to all $r \ge 0$).
+  \item \emph{(Mode-$2$ inherited uniformity)} Whenever $v_2(a) = v_2(b)$, $\chi(\overline{\CC_2([a,b,c])}) \le 8$ for all $c \ge 1$ (extending Theorem~4.3(c) of~\cite{Eilers2025} from $r=0$ to all $r \ge 0$).
+  \item \emph{(Mode-$3$ full uniformity)} If $v_2(a) = v_2(b) = v_2(c)$, then $\chi_3([a,b,c]) \le \chi(\overline{\CC_3([a,b,c])}) \le 8$, strictly beating the universal finite-configuration bounds $24$ and $16$ of Theorem~\ref{thm:slab} by factors of $3$ and $2$ for non-cubes (for cubes $a=b=c$, Theorem~\ref{thm:slab}(d) itself gives $8$).
+  \item \emph{(Mode-$3$ partial inherited uniformity)} Whenever at least two of $a,b,c$ share the same $2$-adic valuation, $\chi(\overline{\CC_3([a,b,c])}) \le 24$ via an explicit 4CT-free $3$-palette $24$-coloring (recovering the $r=0$ case $\chi_3([2,3,25]) \le 24$ of Theorem~4.3(c) + Lemma~2.2(c) of~\cite{Eilers2025}).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[{4CT-Free Inherited Bound $\chi(\overline{\CC_2([2,1,c])}) \le 8$}]\label{thm:king}
+For every positive integer $c \ge 1$, without invoking the Four Color Theorem or interior disjointness, an explicit $O(1)$ King-graph even-cell coloring proves
+\[
+  \chi_2([2,1,c]) \le \chi\bigl(\overline{\CC_2([2,1,c])}\bigr) \le 8.
+\]
+\end{theorem}
+
+\begin{theorem}[Fractional Chromatic Number Bound for $2 \times 2 \times 2$ Cubes]\label{thm:fcc3}
+The infinite inherited contact graph $\overline{\CC_1([2,2,2])}$ admits an explicit $8$-fold $54$-coloring. Consequently, for every finite subgraph $G \subseteq \overline{\CC_1([2,2,2])}$ (and in particular every $G \in \CG_1([2,2,2])$),
+\[
+  \chi_f(G) \le \chi_f\bigl(\overline{\CC_1([2,2,2])}\bigr) \le \frac{54}{8} = \frac{27}{4} = 6.75 < 7.
+\]
+\end{theorem}
+
+\begin{theorem}[Tighter and Alternative Vertex-Critical 6-Chromatic Witnesses]\label{thm:witnesses}
+Refining the $178$-cuboid $[4,2,1]$ witness and complementing the $112$-cuboid $[3,3,1]$ witness published in~\cite{Houlberg2026}:
+\begin{enumerate}[label=(\alph*),nosep]
+  \item There exists a vertex-critical configuration of $142$ pairwise interior-disjoint axis-parallel $4 \times 2 \times 1$ cuboids (bounding box $28 \times 13 \times 6$, $672$ face contacts, exact clique number $\omega = 4$, matching the global mode-$1$ bound $\omega \le 4$ of~\cite[Theorem~2.3]{Eilers2025}) whose contact graph has chromatic number exactly $6$, reducing the witness size for $\chi_1([4,2,1]) = 6$ from $178$ to $142$ with all $142/142$ single-vertex deletions certified $5$-colorable.
+  \item There exists an alternative vertex-critical configuration of $119$ pairwise interior-disjoint axis-parallel $3 \times 3 \times 1$ cuboids (bounding box $19 \times 20 \times 7$, $541$ face contacts, exact clique number $\omega = 4$, matching~\cite[Theorem~2.3]{Eilers2025}) whose contact graph has chromatic number exactly $6$, with all $119/119$ single-vertex deletions certified $5$-colorable (larger than the $112$-cuboid witness of~\cite{Houlberg2026}, independently confirming $\chi_1([3,3,1]) \ge 6$ and $\chi_2([3,3,1]) \ge 6$).
+\end{enumerate}
+\end{theorem}
+
+\section{Preliminaries and Cuboid Contact Model}
+
+Following~\cite{Eilers2025}, an axis-parallel integer cuboid is a closed box
+$B = [x, x+d_x] \times [y, y+d_y] \times [z, z+d_z] \subset \RR^3$
+with integer root $(x,y,z) \in \ZZ^3$ and positive integer dimensions $(d_x, d_y, d_z) \in \ZZ_{>0}^3$.
+For one-dimensional integer intervals $[u_1, u_1+d_1]$ and $[u_2, u_2+d_2]$, write
+\[
+  \mathrm{ov}(u_1,d_1,u_2,d_2) \iff u_1 < u_2 + d_2 \;\wedge\; u_2 < u_1 + d_1,
+\]
+\[
+  \mathrm{tc}(u_1,d_1,u_2,d_2) \iff u_1 + d_1 = u_2 \;\vee\; u_2 + d_2 = u_1.
+\]
+Two cuboids $B_1, B_2$ are \emph{interior-disjoint} iff $\neg(\mathrm{ov}_x \wedge \mathrm{ov}_y \wedge \mathrm{ov}_z)$, and they \emph{touch} iff their intersection is a non-degenerate axis-parallel rectangle, i.e., exactly one axis satisfies $\mathrm{tc}$ and the two perpendicular axes satisfy $\mathrm{ov}$:
+\[
+  (\mathrm{tc}_x \wedge \mathrm{ov}_y \wedge \mathrm{ov}_z)
+  \;\vee\; (\mathrm{ov}_x \wedge \mathrm{tc}_y \wedge \mathrm{ov}_z)
+  \;\vee\; (\mathrm{ov}_x \wedge \mathrm{ov}_y \wedge \mathrm{tc}_z).
+\]
+Notice that touching automatically implies interior disjointness and irreflexivity.
+
+For positive integers $a,b,c$, define the three rotational modes:
+\begin{align*}
+  \CC_1([a,b,c]) &= \{ [x,x+a]\times[y,y+b]\times[z,z+c] : (x,y,z) \in \ZZ^3 \},\\
+  \CC_2([a,b,c]) &= \CC_1([a,b,c]) \cup \CC_1([b,a,c]),\\
+  \CC_3([a,b,c]) &= \CC_2([a,b,c]) \cup \CC_2([a,c,b]) \cup \CC_2([b,c,a]).
+\end{align*}
+For $\bullet \in \{1,2,3\}$, $\CG_\bullet([a,b,c])$ denotes the class of contact graphs of \emph{finite, pairwise interior-disjoint} subsets $V \subseteq \CC_\bullet([a,b,c])$ with edges between touching pairs, and $\chi_\bullet([a,b,c]) = \max\{\chi(G) : G \in \CG_\bullet([a,b,c])\}$. By contrast, the \emph{inherited total graph} $\overline{\CC_\bullet([a,b,c])}$ has vertex set $\CC_\bullet([a,b,c])$ and an edge between $B_1, B_2$ whenever they touch (overlapping cuboids are non-adjacent and may share a color). Every $G \in \CG_\bullet([a,b,c])$ is an induced subgraph of $\overline{\CC_\bullet([a,b,c])}$, so $\chi_\bullet([a,b,c]) \le \chi(\overline{\CC_\bullet([a,b,c])})$.
+
+\begin{definition}[Fractional Chromatic Number via $b$-Fold Colorings]\label{def:chif}
+For any (finite or infinite) graph $G = (V,E)$ and positive integers $a \ge b \ge 1$, a \emph{$b$-fold $a$-coloring} of $G$ is a map $S : V \to \binom{\{0,\dots,a-1\}}{b}$ assigning each vertex a $b$-element subset of $\{0,\dots,a-1\}$ such that $S(u) \cap S(v) = \emptyset$ whenever $\{u,v\} \in E$. The \emph{fractional chromatic number} of $G$ is
+\[
+  \chi_f(G) = \inf\Bigl\{\frac{a}{b} : a,b \in \ZZ_{>0},\; G \text{ admits a } b\text{-fold } a\text{-coloring}\Bigr\}.
+\]
+For every subgraph $H \subseteq G$, any $b$-fold $a$-coloring of $G$ restricts to $H$, so $\chi_f(H) \le \chi_f(G)$.
+\end{definition}
+
+Throughout this paper, $\lfloor x / d \rfloor$ and $x \bmod d \in \{0,\dots,d-1\}$ denote Euclidean floor division and non-negative remainder for $x \in \ZZ$ and $d \in \ZZ_{>0}$, satisfying $x = d \lfloor x / d \rfloor + (x \bmod d)$.
+
+\section{Complete Inherited-Coloring Classification for Plates}
+
+To classify $\chi(\overline{\CC_1([a,b,1])})$ across all $a \ge b \ge 1$, we first lift the rescaling lemma of~\cite{Eilers2025} directly to the infinite inherited total graph $\overline{\CC_1([a,b,c])}$.
+
+\begin{lemma}[Inherited-Graph Rescaling Monotonicity]\label{lem:rescale}
+Let $0 < a \le a'$, $0 < b \le b'$, and $0 < c \le c'$. Define $\Phi_{a,a'}(x) = \lfloor x/a \rfloor a' + (x \bmod a)$ and $\Phi(x,y,z) = (\Phi_{a,a'}(x), \Phi_{b,b'}(y), \Phi_{c,c'}(z))$. Then:
+\begin{enumerate}[label=(\alph*),nosep]
+  \item $\Phi$ is injective on $\ZZ^3$;
+  \item $\Phi$ preserves both interior disjointness and face contact: if $B_1, B_2 \in \CC_1([a,b,c])$ touch, then $\Phi(B_1), \Phi(B_2) \in \CC_1([a',b',c'])$ touch;
+  \item consequently, $\chi(\overline{\CC_1([a,b,c])}) \le \chi(\overline{\CC_1([a',b',c'])})$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Write $x_i = q_i a + r_i$ with $0 \le r_i < a \le a'$. If $q_1 < q_2$, then $q_1 a' + r_1 < (q_1+1)a' \le q_2 a' + r_2$, proving injectivity. Moreover, $\Phi_{a,a'}(x + a) = \Phi_{a,a'}(x) + a'$, so $\mathrm{tc}(x_1,a,x_2,a)$ implies $\mathrm{tc}(\Phi_{a,a'}(x_1),a',\Phi_{a,a'}(x_2),a')$.
+For strict overlap, $x_1 < x_2 + a \iff (q_1 - q_2 - 1)a < r_2 - r_1$. Because $-a < r_2 - r_1 < a$, this forces $q_1 - q_2 - 1 \le 0$: if $q_1 - q_2 - 1 = 0$ then $0 < r_2 - r_1$ is independent of $a$, while if $q_1 - q_2 - 1 \le -1$ then $(q_1 - q_2 - 1)a' \le -a' \le -a < r_2 - r_1$. The converse holds identically, so $\mathrm{ov}(x_1,a,x_2,a) \iff \mathrm{ov}(\Phi_{a,a'}(x_1),a',\Phi_{a,a'}(x_2),a')$. Applying this along each axis yields~(b), and pulling back any proper $k$-coloring of $\overline{\CC_1([a',b',c'])}$ along $\Phi$ yields~(c).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:inherited}]
+\emph{Upper bounds.} All seven color-count regimes $\{2,3,4,5,6,7,8\}$ admit closed-form periodic colorings of $\overline{\CC_1([a,b,1])}$ originally established in Theorem~3.3(a)--(h) of~\cite{Eilers2025} (which, combined with Corollary~3.5 of~\cite{Eilers2025} and~\cite{Houlberg2026} for $(4,2)$, already fixed the exact values for $(1,1)$, $(2,1)$, $(a\ge 3,1)$, $(2,2)$, and $(a\ge 4,2)$). For self-contained machine-checked verification, we formalize all \emph{eight} explicit periodic formulas covering the seven color-count regimes of~\cite[Theorem~3.3(a)--(h)]{Eilers2025} in Lean~4 (\texttt{InheritedClassification.lean}); letting $q_x = \lfloor x/a \rfloor \bmod 2$ and $q_z = z \bmod 2$:
+\begin{itemize}[nosep]
+  \item $(a,b) = (1,1)$ ($2$ colors): $(x + y + z) \bmod 2$.
+  \item $(a,b) = (2,1)$ ($3$ colors): $\lfloor ((x + 3(y \bmod 2) + 3 q_z) \bmod 6)/2 \rfloor$.
+  \item $a \ge 3, b = 1$ ($4$ colors): $(q_x,\; (y+z) \bmod 2) \in \{0,1\}^2$.
+  \item $(a,b) = (2,2)$ ($5$ colors): letting $t = z \bmod 2$,
+    \[
+      \kappa(x,y,z) = \Bigl(\Bigl\lfloor \frac{y+t}{2} \Bigr\rfloor + 3\Bigl\lfloor \frac{x+t}{2} \Bigr\rfloor + 3t\Bigr) \bmod 5,
+    \]
+    which equals $\bigl(\lfloor ((y+t)\bmod 10)/2 \rfloor + 3\lfloor ((x+t)\bmod 10)/2 \rfloor + 3t\bigr) \bmod 5$ identically for all $(x,y,z) \in \ZZ^3$ (periodic of period $10 \times 10 \times 2$, because shifting $x$ or $y$ by $10$ shifts the floor quotient by $5 \equiv 0 \pmod 5$).
+  \item $a \ge 3, b = 2$ ($6$ colors): $\lfloor ((y + 6 q_x + 3 q_z) \bmod 12)/2 \rfloor$ (note that this construction has $y$-period $12$; Theorem~3.3(e) of~\cite{Eilers2025} prints $y$-period $6$ in its statement while its accompanying diagrams realize this period-$12$ pattern).
+  \item $a \ge 3, b = 3$ ($7$ colors): $\lfloor ((y + 10 q_x + 5 q_z) \bmod 21)/3 \rfloor$.
+  \item $a \ge 4, b = 4$ ($7$ colors): $\lfloor ((y + 14 q_x + 7 q_z) \bmod 28)/4 \rfloor$.
+  \item $a \ge b \ge 5$ ($8$ colors): $(\lfloor x/a \rfloor \bmod 2,\; \lfloor y/b \rfloor \bmod 2,\; z \bmod 2)$.
+\end{itemize}
+For the $b \in \{2,3,4\}$ block colorings of $y$-period $P = k b$ ($k \in \{6,7\}$), two residues modulo~$P$ receive the same color only if their cyclic difference lies in $\{-(b-1), \dots, b-1\} \pmod P$. Under an $X$-contact ($q_x$ flips, $|\Delta y| \le b-1$), the combined shift lies at cyclic distance at least $6-1=5 > 1$, $10-2=8 > 2$, or $14-3=11 > 3$ from $0$; under a $Y$-contact ($\Delta y = \pm b$, $\Delta q_x \in \{0,\pm 1\}$), at distance at least $b$; and under a $Z$-contact ($q_z$ flips, $\Delta q_x \in \{0,\pm 1\}$, $|\Delta y| \le b-1$), the shift $\Delta s \in \{\pm 3\}, \{\pm 5, \pm 6\}, \{\pm 7\}$ keeps cyclic distance at least $3-1=2 > 1$, $5-2=3 > 2$, or $7-3=4 > 3$ from $0$.
+
+\emph{Lower bounds.} For $(1,1,1)$, two adjacent unit cubes force $\chi \ge 2$; for $(2,1,1)$, the three pairwise touching cuboids rooted at $(0,0,0), (2,0,0), (1,0,1)$ form $K_3$, forcing $\chi \ge 3$. For all remaining regimes---re-certifying $[3,1,1]$ ($\ge 4$) and $[2,2,1]$ ($\ge 5$), and establishing the new exact inherited lower bounds at $[3,2,1]$ ($\ge 6$), $[3,3,1]$ ($\ge 7$), and $[5,5,1]$ ($\ge 8$), plus the corroborating $[4,3,1]$ ($\ge 7$) and the new mode-$2$ obstructions $[3,1,1]$ ($\ge 6$) and $[2,1,2]$ ($\ge 7$)---finite induced subgraphs of $\overline{\CC_\bullet([a,b,c])}$ on boxes $[0,B_x)\times[0,B_y)\times[0,B_z)$ are certified non-$k$-colorable via CaDiCaL~3.1.1 LRAT proofs verified by two independent LRAT checkers (Table~\ref{tab:obstructions}). Lemma~\ref{lem:rescale} lifts these five mode-$1$ lower bounds uniformly to all $(a,b)$ with $a \ge b \ge 1$, matching Theorem~3.3(a)--(h) of~\cite{Eilers2025} in every case.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Obstruction ID & $[a,b,c]$ & Mode & Box & $|V|$ & $|E|$ & UNSAT $k$ & CNF Type \\
+\midrule
+\texttt{OBS\_CC1\_311\_5x2x2\_k3} & $[3,1,1]$ & $1$ & $5\times 2\times 2$ & $20$ & $84$ & $3$ & Pure ($0$ sym.\ brk.) \\
+\texttt{OBS\_CC1\_221\_4x4x2\_k4} & $[2,2,1]$ & $1$ & $4\times 4\times 2$ & $32$ & $180$ & $4$ & Pure ($0$ sym.\ brk.) \\
+\texttt{OBS\_CC1\_321\_6x4x2\_k5} & $[3,2,1]$ & $1$ & $6\times 4\times 2$ & $48$ & $396$ & $5$ & Pure ($0$ sym.\ brk.) \\
+\texttt{OBS\_CC1\_331\_6x6x2\_k6} & $[3,3,1]$ & $1$ & $6\times 6\times 2$ & $72$ & $864$ & $6$ & Verified $K_4$ clique \\
+\texttt{OBS\_CC1\_431\_8x6x2\_k6} & $[4,3,1]$ & $1$ & $8\times 6\times 2$ & $96$ & $1512$ & $6$ & Verified $K_4$ clique \\
+\texttt{OBS\_CC1\_551\_10x10x2\_k7} & $[5,5,1]$ & $1$ & $10\times 10\times 2$ & $200$ & $6300$ & $7$ & Verified $K_4$ clique \\
+\texttt{OBS\_CC2\_311\_4x4x2\_k5} & $[3,1,1]$ & $2$ & $4\times 4\times 2$ & $64$ & $602$ & $5$ & Pure ($0$ sym.\ brk.) \\
+\texttt{OBS\_CC2\_212\_4x4x4\_k6} & $[2,1,2]$ & $2$ & $4\times 4\times 4$ & $128$ & $1816$ & $6$ & Verified $K_4$ clique \\
+\bottomrule
+\end{tabular}
+\caption{All eight LRAT-certified finite obstructions in $\overline{\CC_\bullet([a,b,c])}$. Every LRAT proof is checked independently by our standalone C++17 \texttt{lrat\_check} and system \texttt{lrat-check}; every $K_4$ clique is verified edge-by-edge and justified by our combined Lean~4 soundness theorem \texttt{clique\_pinned\_coloring\_cnf\_sound}.}
+\label{tab:obstructions}
+\end{table}
+
+\begin{remark}[Consequence for Open Cases]
+Theorem~\ref{thm:inherited} establishes $\chi(\overline{\CC_1([3,2,1])}) = 6$ even though $\chi_1([3,2,1]) \in \{5,6\}$ remains open. Thus \emph{no} inherited or periodic $5$-coloring can ever prove $\chi_1([3,2,1]) = 5$; any proof of $\chi_1([3,2,1]) = 5$ must exploit the global interior-disjointness constraint of $\CG_1([3,2,1])$. Similarly, $\chi(\overline{\CC_1([3,3,1])}) = \chi(\overline{\CC_1([4,3,1])}) = \chi(\overline{\CC_1([4,4,1])}) = 7$ and $\chi(\overline{\CC_1([5,5,1])}) = 8$ prove that Eilers et~al.'s periodic upper bounds in Theorem~3.3 of~\cite{Eilers2025} are optimal among all inherited colorings.
+\end{remark}
+
+\section{Universal Slab-Planarity and 4CT-Free Inherited Bounds}
+
+We first prove the universal finite-configuration bounds of Theorem~\ref{thm:slab}, extending the planar-layer argument of~\cite[Section~2.2]{Eilers2025} from height~$1$ to arbitrary fixed height $c \ge 1$, and then establish our elementary 4CT-free inherited bounds (Theorems~\ref{thm:twoadic} and~\ref{thm:king}).
+
+\subsection{Universal Slab-Planarity Bounds for Finite Configurations}
+
+\begin{proof}[Proof of Theorem~\ref{thm:slab}]
+For~(a), let $L$ be any finite pairwise interior-disjoint configuration of integer cuboids all having fixed vertical height $d_z = c \ge 1$. Partition $L$ into horizontal slabs indexed by $j = \lfloor z / c \rfloor \in \ZZ$:
+\begin{enumerate}[label=(\roman*),nosep]
+  \item \emph{Common midplane:} By Euclidean division, $j c \le z \le (j+1)c - 1$, so every cuboid $B \in L$ in slab~$j$ strictly contains the horizontal plane $z_{\mathrm{plane}} = (j+1)c - \tfrac{1}{2}$ (in exact integers, $2z < 2(j+1)c - 1 < 2(z+c)$, proved in Lean~4 as \texttt{slab\_contains\_midplane}).
+  \item \emph{Planar slab contact graph:} Any two distinct cuboids $B_1, B_2 \in L$ in the same slab~$j$ both straddle $z_{\mathrm{plane}}$, so their $Z$-intervals strictly overlap. Hence they cannot touch along $Z$ (\texttt{same\_slab\_\allowbreak not\_touchZ}), their pairwise interior disjointness in $\RR^3$ forces their 2D $(x,y)$-projections to be interior-disjoint (\texttt{same\_slab\_\allowbreak projXY\_intDisjoint}), and they touch in $\RR^3$ if and only if their 2D $(x,y)$-projections share a positive-length horizontal or vertical side (\texttt{same\_slab\_\allowbreak touch\_iff\_sideContact2D}). The contact graph of each slab~$j$ is therefore the side-contact graph of finite pairwise interior-disjoint integer axis-parallel rectangles (integer rectangles suffice since all cuboid coordinates are integral). Because side-contact requires a shared positive-length open boundary segment (excluding corner-only contacts), each shared open segment has exactly one interior-disjoint rectangle on each side so no third rectangle can use it; joining rectangle centers inside the two touching rectangles through the midpoint of their shared open segment gives a planar drawing. Hence each slab is $4$-colorable by the Four Color Theorem; in Lean~4, \texttt{PlanarRect4\allowbreak Colorable} explicitly bundles both this planarity step and the Four Color Theorem (neither of which is kernel-checked).
+  \item \emph{Parity separation:} If $B_1, B_2 \in L$ lie in distinct slabs $j_1 \neq j_2$ of the same parity ($j_1 \equiv j_2 \pmod 2$), then $|j_1 - j_2| \ge 2$. Assuming $j_1 + 2 \le j_2$, we have $z_1 + c \le (j_1+1)c - 1 + c = (j_1+2)c - 1 \le j_2 c - 1 \le z_2 - 1$, creating a strict vertical gap of at least~$1$ (\texttt{same\_parity\_\allowbreak distinct\_slabs\_gap}); hence $B_1$ and $B_2$ cannot touch (\texttt{same\_parity\_\allowbreak distinct\_slabs\_no\_touch}).
+\end{enumerate}
+Assigning one $4$-color palette $\{0,1,2,3\}$ across all even slabs ($j$ even, colored independently per slab) and a disjoint $4$-color palette $\{4,5,6,7\}$ across all odd slabs ($j$ odd) produces a proper $8$-coloring of~$L$ (\texttt{fixed\_height\_\allowbreak finite\_config\_le\_8}).
+
+Part~(b) follows immediately because every $B \in \CC_2([a,b,c])$ has $d_z = c$ (\texttt{slab\_planarity\_\allowbreak chi2\_le\_8}). For~(c), every $B \in \CC_3([a,b,c])$ has $d_z \in \{a,b,c\}$; partitioning any finite configuration $L \subseteq \CC_3([a,b,c])$ into at most three disjoint height classes ($d_z = c$, $d_z = b \neq c$, and $d_z = a \notin \{b,c\}$) and applying~(a) with disjoint $8$-color palettes to each class gives a proper $24$-coloring (\texttt{slab\_planarity\_\allowbreak chi3\_le\_24}). For~(d), if $|\{a,b,c\}| \le 2$, at most two distinct vertical heights occur in $\CC_3([a,b,c])$, so two disjoint $8$-color palettes suffice, yielding $\chi_3([a,b,c]) \le 16$ (\texttt{slab\_planarity\_\allowbreak chi3\_two\_distinct\_le\_16}).
+\end{proof}
+
+\begin{remark}[Sharp Distinction Between Slab-Planarity and Inherited Colorings]
+Theorem~\ref{thm:slab} halves the global finite-configuration upper bounds of~\cite{Eilers2025}, but it relies essentially on both pairwise interior disjointness and the Four Color Theorem. The slab-planarity proof method does not extend to the inherited graph $\overline{\CC_2([a,b,c])}$, where overlapping cuboids in a single slab need not form a planar or $4$-colorable graph (even though clique numbers remain at most~$4$ by Theorem~2.3 of~\cite{Eilers2025} and inherited chromatic numbers remain bounded by $8$, $16$, and $48$ in modes~$1$, $2$, and~$3$ via octant colorings). By contrast, Theorems~\ref{thm:twoadic} and~\ref{thm:king} below provide completely elementary, 4CT-free, $O(1)$ local formulas valid on $\overline{\CC_\bullet}$ itself---and for non-cubes with $v_2(a)=v_2(b)=v_2(c)$, Theorem~\ref{thm:twoadic}(c) achieves $\chi_3 \le 8$, strictly beating Theorem~\ref{thm:slab}'s $24$- and $16$-color finite-configuration bounds.
+\end{remark}
+
+\subsection{4CT-Free Inherited 2-Adic Uniformity and Infinite-Family Bounds}
+
+The engine behind Theorem~\ref{thm:twoadic} is an elementary $2$-adic parity-flip lemma valid across all positive and negative integers.
+
+\begin{lemma}[2-Adic Parity Flip]\label{lem:parityflip}
+Let $r \in \NN$ and let $n \in \ZZ_{>0}$ satisfy $v_2(n) = r$, so $n = 2^r (2m+1)$ for some $m \in \NN$. Then for every $x \in \ZZ$,
+\[
+  \lfloor (x + n) / 2^r \rfloor \bmod 2 \neq \lfloor x / 2^r \rfloor \bmod 2.
+\]
+Likewise, for every $d \in \ZZ_{>0}$ and $x \in \ZZ$, $\lfloor (x + d)/d \rfloor \bmod 2 \neq \lfloor x / d \rfloor \bmod 2$.
+\end{lemma}
+\begin{proof}
+Because $n = (2m+1)\cdot 2^r$ is an exact multiple of $2^r$, Euclidean division satisfies $\lfloor (x + n)/2^r \rfloor = \lfloor x/2^r \rfloor + (2m+1)$, which shifts parity modulo~$2$. The second identity is $\lfloor (x+d)/d \rfloor = \lfloor x/d \rfloor + 1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:twoadic}]
+For~(a), fix $r \in \NN$ and set $d = 2^r$. Assign to each cuboid $B$ rooted at $(x,y,z)$ the color
+\[
+  \kappa_r(B) = \bigl(\lfloor x/d \rfloor \bmod 2,\; \lfloor y/d \rfloor \bmod 2,\; \lfloor z/d \rfloor \bmod 2\bigr) \in \{0,1\}^3.
+\]
+If $B_1, B_2$ touch across an $X$-face, then $x_2 = x_1 + d_{x,1}$ or $x_1 = x_2 + d_{x,2}$. Since $v_2(d_{x,1}) = v_2(d_{x,2}) = r$, Lemma~\ref{lem:parityflip} forces the first bit of $\kappa_r$ to differ. Identical reasoning applies to $Y$-face and $Z$-face contacts, proving~(a). Part~(c) follows immediately because every orientation in $\CC_3([a,b,c])$ has all three side lengths of valuation $r$.
+
+For~(b), assume $v_2(a) = v_2(b) = r$ and $c \ge 1$, and color $B \in \CC_2([a,b,c])$ by
+\[
+  \kappa_{r,c}^{(2)}(B) = \bigl(\lfloor x/2^r \rfloor \bmod 2,\; \lfloor y/2^r \rfloor \bmod 2,\; \lfloor z/c \rfloor \bmod 2\bigr) \in \{0,1\}^3.
+\]
+Every $B \in \CC_2([a,b,c])$ has $d_x, d_y \in \{a,b\}$ (valuation $r$) and $d_z = c$. Hence $X$-face or $Y$-face contacts flip bit~$1$ or bit~$2$ by the first half of Lemma~\ref{lem:parityflip}, while $Z$-face contacts flip bit~$3$ by the second half.
+
+For~(d), suppose without loss of generality that $v_2(a) = v_2(b) = r$ and $c \ge 1$ is arbitrary. Combining part~(b) with Eilers et~al.'s Lemma~2.2(c) ($\chi_3 \le 3\chi_2$) immediately gives $\chi(\overline{\CC_3([a,b,c])}) \le 3 \cdot 8 = 24$. Concretely (as formalized in \texttt{TwoAdic.lean}), we partition $\CC_3([a,b,c])$ into three disjoint orientation palettes according to the first axis carrying side length $c$ (with deterministic priority $Z > Y > X$ if $c \in \{a,b\}$):
+\begin{itemize}[nosep]
+  \item Palette~$0$ ($d_z = c$; hence $v_2(d_x) = v_2(d_y) = r$): color with $(0,\; \lfloor x/2^r \rfloor \bmod 2,\; \lfloor y/2^r \rfloor \bmod 2,\; \lfloor z/c \rfloor \bmod 2)$.
+  \item Palette~$1$ ($d_z \neq c, d_y = c$; hence $v_2(d_x) = v_2(d_z) = r$): color with $(1,\; \lfloor x/2^r \rfloor \bmod 2,\; \lfloor y/c \rfloor \bmod 2,\; \lfloor z/2^r \rfloor \bmod 2)$.
+  \item Palette~$2$ ($d_z \neq c, d_y \neq c$; hence $d_x = c$ and $v_2(d_y) = v_2(d_z) = r$): color with $(2,\; \lfloor x/c \rfloor \bmod 2,\; \lfloor y/2^r \rfloor \bmod 2,\; \lfloor z/2^r \rfloor \bmod 2)$.
+\end{itemize}
+Touchings between distinct palettes automatically receive distinct palette indices; touchings within a palette flip the bit corresponding to the touching axis by Lemma~\ref{lem:parityflip}. This uses $3 \times 8 = 24$ colors on $\overline{\CC_3([a,b,c])}$. For Eilers et~al.'s example $[2,3,25]$, $v_2(3) = v_2(25) = 0$; this $r=0$ case already follows directly from Eilers et~al.'s published Theorem~4.3(c) ($\chi_2([25,3,2]) \le 8$) together with their Lemma~2.2(c) ($\chi_3 \le 3\chi_2$), and on finite configurations also follows from Theorem~\ref{thm:slab}(c).
+\end{proof}
+
+\begin{remark}[Natural Densities and Comparison with~\cite{Eilers2025} and Theorem~\ref{thm:slab}]
+Under uniform sampling of $(a,b) \in \{1,\dots,N\}^2$ or $(a,b,c) \in \{1,\dots,N\}^3$ as $N \to \infty$, independent $2$-adic valuations satisfy $\Pr[v_2(n) = r] = 2^{-(r+1)}$ ($r \ge 0$). Separating the $r = 0$ odd-side cases already covered by~\cite{Eilers2025} from the $r \ge 1$ even-side families gives:
+\begin{itemize}[nosep]
+  \item \emph{Mode-$2$ inherited bound $\chi(\overline{\CC_2([a,b,c])}) \le 8$ ($v_2(a)=v_2(b)$):} total density $\sum_{r=0}^{\infty} 2^{-2(r+1)} = 1/3$, of which $1/4$ ($r=0$, both odd) is Theorem~4.3(c) of~\cite{Eilers2025} and \textbf{$1/12$ ($r \ge 1$, both even with equal $v_2$) is new for explicit 4CT-free inherited colorings} (comparing against~\cite{Eilers2025} prior to Theorem~\ref{thm:slab}, Eilers et~al.'s published table on page~30 reports $\nv_2([6,2,2]) = 13$, giving bound $14$---we note parenthetically that the literal printed root condition in equation~(4) on page~7 of~\cite{Eilers2025} actually permits at least $18$ pairwise interior-disjoint neighbors around $[6,2,2]$, while neither our inherited $8$-coloring nor Theorem~\ref{thm:slab}(b) depends on $\nv_2$).
+  \item \emph{Mode-$3$ bound $\chi_3([a,b,c]) \le \chi(\overline{\CC_3([a,b,c])}) \le 8$ ($v_2(a)=v_2(b)=v_2(c)$):} total density $\sum_{r=0}^{\infty} 2^{-3(r+1)} = 1/7$, of which $1/8$ ($r=0$, all odd) is Corollary~5.4 of~\cite{Eilers2025} and \textbf{$1/56$ ($r \ge 1$) is genuinely new even on finite configurations}, strictly beating both~\cite{Eilers2025} and Theorem~\ref{thm:slab} for non-cubes ($24 \to 8$ and $16 \to 8$; e.g.\ $\chi_3([6,2,2]) \le 8$ vs.\ $16$ and $\nv_3([6,2,2])+1 = 20$, and $\chi_3([6,6,2]) \le 8$ vs.\ $16$ and $24$).
+  \item \emph{Mode-$3$ inherited bound $\chi(\overline{\CC_3([a,b,c])}) \le 24$ (at least two equal $v_2$):} the density of triples with pairwise distinct valuations is $6 \sum_{0 \le i < j < k} 2^{-(i+j+k+3)} = 2/7$, giving total density $1 - 2/7 = 5/7$, of which $1/2$ (at least two odd sides) already follows from Theorem~4.3(c) + Lemma~2.2(c) of~\cite{Eilers2025} and \textbf{$3/14$ is not covered by Theorem~4.3(c) + Lemma~2.2(c)}. While Theorem~\ref{thm:slab}(c) now yields $\chi_3 \le 24$ for \emph{all} finite configurations via 4CT (and Eilers et~al.'s local degeneracy bound $\nv_3 + 1$ already achieves $\le 24$ on part of the $3/14$ region, e.g.\ $\nv_3([6,4,2])=21$, $\nv_3([6,3,2])=20$, and a positive-density near-cubic cone), Theorem~\ref{thm:twoadic}(d) provides a single elementary 4CT-free explicit \emph{inherited} $24$-coloring across the entire density-$5/7$ set, including arbitrarily eccentric cuboids.
+\end{itemize}
+\end{remark}
+
+We next prove the 4CT-free inherited bound for $[2,1,c]$ under horizontal rotations. The horizontal footprint encoding builds directly on the unique even-sum cell idea introduced in the proof of Theorem~4.3(a) of~\cite{Eilers2025} for $[2,1,1]$, lifted here via a King-graph $4$-coloring and parity-alternating $z$-layers to arbitrary height $c \ge 1$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:king}]
+Fix $c \ge 1$. Every cuboid $B = [x, x+d_x] \times [y, y+d_y] \times [z, z+c] \in \CC_2([2,1,c])$ has $(d_x, d_y) \in \{(2,1), (1,2)\}$, so its horizontal $XY$-footprint covers exactly two adjacent unit squares, precisely one of which has even coordinate sum:
+\[
+  (e_x, e_y) =
+  \begin{cases}
+    (x, y) & \text{if } x + y \equiv 0 \pmod 2,\\
+    (x+1, y) & \text{if } x + y \equiv 1 \pmod 2 \text{ and } d_x = 2,\\
+    (x, y+1) & \text{if } x + y \equiv 1 \pmod 2 \text{ and } d_x = 1.
+  \end{cases}
+\]
+Because $e_x + e_y$ is even, $u = (e_x + e_y)/2$ and $v = (e_x - e_y)/2$ are integers. Assign $B$ the $8$-coloring
+\[
+  \kappa_{\mathrm{King}}(B) = \bigl(u \bmod 2,\; v \bmod 2,\; \lfloor z/c \rfloor \bmod 2\bigr) \in \{0,1\}^3.
+\]
+If $B_1, B_2 \in \CC_2([2,1,c])$ touch on a $Z$-face, then $z_2 = z_1 \pm c$, so $\lfloor z/c \rfloor \bmod 2$ flips by Lemma~\ref{lem:parityflip}.
+Suppose instead that $B_1$ and $B_2$ touch on an $X$-face, say $x_1 + d_{x,1} = x_2$ with $\mathrm{ov}(y_1, d_{y,1}, y_2, d_{y,2})$. Inspecting the four orientation pairs $(d_{x,1}, d_{x,2}) \in \{1,2\}^2$:
+\begin{itemize}[nosep]
+  \item $(2,2)$: then $d_{y,1}=d_{y,2}=1 \implies y_1 = y_2 \implies \Delta e_y = 0$, while $1 \le \Delta e_x \le 3$ and $\Delta e_x + \Delta e_y \equiv 0 \pmod 2$ force $\Delta e_x = 2$, so $(\Delta u, \Delta v) = (1,1)$.
+  \item $(2,1)$ or $(1,2)$: we have $\Delta e_x \in \{1,2\}$ and $\Delta e_y \in \{-1,0,1\}$ with even sum, giving $(\Delta e_x, \Delta e_y) \in \{(1,-1),(1,1),(2,0)\}$ and $(\Delta u, \Delta v) \in \{(0,1),(1,0),(1,1)\}$.
+  \item $(1,1)$: then $e_{x,1}=x_1, e_{x,2}=x_1+1 \implies \Delta e_x = 1$ and $|\Delta e_y| \le 2$ with odd $\Delta e_y$, giving $(\Delta e_x, \Delta e_y) \in \{(1,-1),(1,1)\}$ and $(\Delta u, \Delta v) \in \{(0,1),(1,0)\}$.
+\end{itemize}
+In every case $(\Delta u, \Delta v) \in \{-1,0,1\}^2 \setminus \{(0,0)\}$, so $(u \bmod 2, v \bmod 2)$ necessarily changes (the color assignment is a proper $4$-coloring of the King's graph on $\ZZ^2$). By $X \leftrightarrow Y$ symmetry, $Y$-face contacts also change $(u \bmod 2, v \bmod 2)$. Hence $\kappa_{\mathrm{King}}$ is a proper 4CT-free inherited $8$-coloring of $\overline{\CC_2([2,1,c])}$ for every $c \ge 1$ (complementing Theorem~\ref{thm:slab}(b) on finite configurations, and beating Eilers et~al.'s degeneracy bound $\nv_2([2,1,2])+1 = 9$ for all $c \ge 2$).
+\end{proof}
+
+\section{Fractional Chromatic Number Bound via the FCC-3 Lattice}
+
+Question~6.3 of~\cite{Eilers2025} asks whether $\chi_1([2,2,2])$ equals $6$ or lies in $\{7,8\}$, noting that even ruling out $\chi_1([2,2,2]) = 8$ would be significant. While integer $7$-colorability of $\overline{\CC_1([2,2,2])}$ remains open, we show that its \emph{fractional} chromatic number (Definition~\ref{def:chif}) lies strictly below $7$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:fcc3}]
+Consider the face-centered cubic sublattice
+\[
+  \Lambda = \bigl\langle (3,3,0),\, (3,0,3),\, (0,3,3) \bigr\rangle
+  = \bigl\{(x,y,z) \in (3\ZZ)^3 : x/3 + y/3 + z/3 \equiv 0 \pmod 2\bigr\} \subset \ZZ^3.
+\]
+Clearly $[\ZZ^3 : \Lambda] = 3^3 \cdot 2 = 54$, with canonical coset index $\phi : \ZZ^3 \to \{0,\dots,53\}$ determined by $(x \bmod 3, y \bmod 3, z \bmod 3, (\lfloor x/3 \rfloor + \lfloor y/3 \rfloor + \lfloor z/3 \rfloor) \bmod 2)$, satisfying $\phi(p_1) = \phi(p_2) \iff p_1 - p_2 \in \Lambda$.
+
+Assign to each $2\times 2\times 2$ cuboid rooted at $p = (x,y,z) \in \ZZ^3$ the $8$-element subset of $\ZZ^3/\Lambda$:
+\[
+  S(p) = \bigl\{\phi(p - b) : b \in \{0,1\}^3\bigr\} \subseteq \{0,\dots,53\}.
+\]
+First, $|S(p)| = 8$ for every $p \in \ZZ^3$: if $\phi(p - b_1) = \phi(p - b_2)$ with $b_1, b_2 \in \{0,1\}^3$, then $b_2 - b_1 \in \Lambda \cap \{-1,0,1\}^3 = \{(0,0,0)\}$, so $b_1 = b_2$ (proved in Lean~4 as \texttt{fcc3\_block\_distinct}).
+
+Second, suppose two $2\times 2\times 2$ cuboids rooted at $p_1$ and $p_2$ touch, and suppose for contradiction that $\phi(p_1 - b_1) = \phi(p_2 - b_2)$ for some $b_1, b_2 \in \{0,1\}^3$. Let $d = p_2 - p_1$ and $\ell = (p_2 - b_2) - (p_1 - b_1) = d - (b_2 - b_1) \in \Lambda$. Because $p_1$ and $p_2$ touch as $2\times 2\times 2$ cuboids, one coordinate of $d$ equals $\pm 2$ and the other two coordinates lie in $\{-1,0,1\}$. Since $b_2 - b_1 \in \{-1,0,1\}^3$:
+\begin{itemize}[nosep]
+  \item On the touching axis $k$, $|\ell_k| = |d_k - (b_{2,k}-b_{1,k})| \in \{1,2,3\}$. Because $3 \mid \ell_k$, we must have $|\ell_k| = 3$, so $\ell_k/3 = \pm 1$ is \emph{odd}.
+  \item On each perpendicular axis $j \neq k$, $|\ell_j| = |d_j - (b_{2,j}-b_{1,j})| \le 2$. Because $3 \mid \ell_j$, we must have $\ell_j = 0$, so $\ell_j/3 = 0$ is \emph{even}.
+\end{itemize}
+Therefore $\ell_1/3 + \ell_2/3 + \ell_3/3 \equiv 1 + 0 + 0 = 1 \pmod 2$, contradicting $\ell \in \Lambda$. Thus $S(p_1) \cap S(p_2) = \emptyset$ for every touching pair (proved in Lean~4 as \texttt{fcc3\_block\_independent}), yielding a valid $8$-fold $54$-coloring of $\overline{\CC_1([2,2,2])}$. By Definition~\ref{def:chif}, $\chi_f(\overline{\CC_1([2,2,2])}) \le 54/8 = 27/4 = 6.75 < 7$.
+\end{proof}
+
+\begin{remark}
+Because $\chi_f(\overline{\CC_1([2,2,2])}) \le 6.75 < 7$, no finite subgraph of $\overline{\CC_1([2,2,2])}$ can reach $\chi \ge 7$ via an independence-ratio bound $|V|/\alpha \ge 7$; any proof that $\chi(\overline{\CC_1([2,2,2])}) \ge 7$ (or $8$) must exploit genuine integrality gaps between $\chi_f$ and $\chi$.
+\end{remark}
+
+\section{Vertex-Critical 6-Chromatic Mode-1 Witnesses for \texorpdfstring{$[4,2,1]$}{[4,2,1]} and \texorpdfstring{$[3,3,1]$}{[3,3,1]}}
+
+\subsection{CNF and Clique Symmetry-Breaking Soundness}
+
+For a finite graph $G = (V, E)$ with $V = \{0,\dots,n-1\}$ and color count $k \ge 1$, the pure $k$-coloring CNF over variables $x_{u,c}$ ($u \in V$, $c \in \{0,\dots,k-1\}$) consists of:
+\begin{itemize}[nosep]
+  \item $n$ vertex clauses $\bigvee_{c=0}^{k-1} x_{u,c}$ ($u \in V$), and
+  \item $k|E|$ edge conflict clauses $\neg x_{u,c} \vee \neg x_{v,c}$ ($\{u,v\} \in E$, $0 \le c < k$).
+\end{itemize}
+No at-most-one clauses and no symmetry-breaking clauses are needed for soundness: if $G$ admits any proper $k$-coloring $\gamma : V \to \{0,\dots,k-1\}$, the truth assignment $x_{u,c} \mapsto [\gamma(u) = c]$ satisfies every clause (formally proved in Lean~4 as \texttt{sat\_coloring\_cnf\_sound}). Contrapositively, any valid LRAT refutation of the pure CNF proves $\chi(G) > k$.
+
+When $G$ contains a verified $m$-clique $Q = \{v_0,\dots,v_{m-1}\}$ with $m \le k$, composing any proper $k$-coloring with an explicit sequence of transpositions on $\{0,\dots,k-1\}$ produces a proper $k$-coloring satisfying $\gamma'(v_i) = i$ for all $0 \le i < m$ (\texttt{clique\_symmetry\_breaking\_sound}). Combining this directly with \texttt{sat\_coloring\_cnf\_sound} yields our single combined Lean~4 theorem \texttt{clique\_pinned\_coloring\_cnf\_sound}: adding the unit clauses $x_{v_i, i}$ preserves satisfiability for any verified clique, so unsatisfiability of the clique-pinned CNF proves no proper $k$-coloring exists. We use \emph{pure zero-symmetry-breaking} CNFs for both witnesses in Theorem~\ref{thm:witnesses} and for all $k \le 5$ obstructions, reserving verified $K_4$ clique pinning solely for the four $k \ge 6$ inherited obstructions in Table~\ref{tab:obstructions}.
+
+\subsection{Geometric and Combinatorial Summary of Both Witnesses}
+
+As noted in the Introduction, $\chi_1([4,2,1]) = 6$ (Question~6.2 of~\cite{Eilers2025}) and $\chi_1([3,3,1]) \ge 6$ were already established in~\cite{Houlberg2026} with witnesses of $178$ and $112$ cuboids, respectively. Via dense local neighborhood search followed by SAT-core minimization and exhaustive single-vertex deletion until every vertex became critical, we obtain the following two vertex-critical configurations:
+
+\begin{itemize}[nosep]
+  \item \textbf{Tighter vertex-critical witness for $\chi_1([4,2,1]) = 6$} (file \nolinkurl{data/witness_4_2_1_m1_142.txt}):
+    $142$ pairwise interior-disjoint axis-parallel $4\times 2\times 1$ cuboids (reducing~\cite{Houlberg2026}'s $178$ cuboids by $36$) in bounding box $[0,28] \times [0,13] \times [0,6]$ ($6$ horizontal $z$-layers with $19, 28, 32, 32, 23, 8$ cuboids respectively), $672$ face contacts, degree range $\delta = 5$ to $\Delta = 14$, exact clique number $\omega = 4$ (certified directly with no $5$-clique in Layer~2, consistent with Theorem~2.3 of~\cite{Eilers2025}), and explicit proper $6$-coloring with color-class sizes $(29, 28, 26, 24, 22, 13)$.
+    The pure $k=5$ CNF has $710$ variables and $3{,}502$ clauses (\texttt{sha256: db75bf990107e769...}), refuted by CaDiCaL~3.1.1 with an LRAT proof ($237{,}924$ added clauses) verified independently by both our C++17 \texttt{lrat\_check} and system \texttt{lrat-check}.
+    Every one of the $142$ single-vertex deletions $G - v$ is certified properly $5$-colorable by both our C++17 exact DSATUR verifier and our separate Python/CaDiCaL verifier.
+
+  \item \textbf{Alternative vertex-critical witness for $\chi_1([3,3,1]) \ge 6$} (file \nolinkurl{data/witness_3_3_1_m1_119.txt}):
+    $119$ pairwise interior-disjoint axis-parallel $3\times 3\times 1$ cuboids (larger than the $112$-cuboid witness of~\cite{Houlberg2026}, included as an alternative fully deletion-critical certificate) in bounding box $[1,20] \times [1,21] \times [0,7]$ ($7$ horizontal $z$-layers with $14, 22, 21, 19, 21, 16, 6$ cuboids respectively), $541$ face contacts, degree range $\delta = 5$ to $\Delta = 14$, exact clique number $\omega = 4$ (certified directly with no $5$-clique in Layer~2, consistent with Theorem~2.3 of~\cite{Eilers2025}), and explicit proper $6$-coloring with color-class sizes $(21, 23, 21, 20, 16, 18)$.
+    The pure $k=5$ CNF has $595$ variables and $2{,}824$ clauses (\texttt{sha256: a23237da2edb9633...}), refuted by CaDiCaL~3.1.1 with an LRAT proof ($23{,}480$ added clauses) verified by both independent LRAT checkers.
+    All $119$ single-vertex deletions $G - v$ are certified properly $5$-colorable by both C++17 DSATUR and Python/CaDiCaL.
+\end{itemize}
+
+\subsection{Current Status of Small Plates and Remaining Open Problems}
+
+Combining~\cite{Eilers2025}, \cite{Houlberg2026}, and Theorem~\ref{thm:witnesses}, the current status of $\chi_1([a,b,1])$ is (Table~\ref{tab:plates}):
+\begin{itemize}[nosep]
+  \item $\chi_1([1,1,1])=2$, $\chi_1([2,1,1])=3$, $\chi_1([a,1,1])=4$ ($a \ge 3$), $\chi_1([2,2,1])=5$;
+  \item $\chi_1([a,2,1]) = 6$ for all $a \ge 4$ (established in~\cite{Houlberg2026}, now certified with a $142$-cuboid critical witness), leaving $\chi_1([3,2,1]) \in \{5,6\}$ as the \emph{sole} remaining undecided mode-$1$ plate dimension where $\chi_1 = 5$ is still possible;
+  \item $\chi_1([a,b,1]) \in \{6,7\}$ for all $b \in \{3,4\}$ and $a \ge b$; $\chi_1([a,b,1]) \in \{6,7,8\}$ for all $a \ge b \ge 5$.
+\end{itemize}
+With Question~6.2 ($\chi_1([4,2,1]) = 6$) resolved in~\cite{Houlberg2026}, the remaining highlighted questions of~\cite{Eilers2025} remain genuinely open: Question~6.1 (whether $\chi_3([2,1,1])$ is $5$ or $6$), Question~6.3 (whether $\chi_1([2,2,2])$ is $6$ or lies in $\{7,8\}$), Question~6.4 (whether $\chi_3([5,2,1])$ is $6$ or lies in $\{7,\dots,24\}$), together with $\chi_1([3,2,1]) \in \{5,6\}$ and the overarching question of whether \emph{any} congruent cuboid configuration in any mode achieves chromatic number $\ge 7$.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+$\chi_1([a,b,1])$ & $a=1$ & $a=2$ & $a=3$ & $a=4$ & $a \ge 5$ \\
+\midrule
+$b=1$ & $2$ & $3$ & $4$ & $4$ & $4$ \\
+$b=2$ & & $5$ & $\{5,6\}$ & $\mathbf{6}$ & $6$ \\
+$b=3$ & & & $\mathbf{\{6,7\}}$ & $\{6,7\}$ & $\{6,7\}$ \\
+$b=4$ & & & & $\{6,7\}$ & $\{6,7\}$ \\
+$b \ge 5$ & & & & & $\{6,7,8\}$ \\
+\bottomrule
+\end{tabular}
+\hfill
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+$\chi_2([a,b,1])$ & $a=1$ & $a=2$ & $a=3$ & $a=4$ & $a \ge 5$ \\
+\midrule
+$b=1$ & $2$ & $5$ & $\{5..8\}$ & $\{5..8\}$ & $\{6,7,8\}$ \\
+$b=2$ & & $5$ & $\{5..8\}$ & $\{6,7,8\}$ & $\{6,7,8\}$ \\
+$b=3$ & & & $\mathbf{\{6,7\}}$ & $\{6,7,8\}$ & $\{6,7,8\}$ \\
+$b=4$ & & & & $\{6,7\}$ & $\{6,7,8\}$ \\
+$b \ge 5$ & & & & & $\{6,7,8\}$ \\
+\bottomrule
+\end{tabular}
+\caption{Current chromatic number tables for plates $[a,b,1]$ under modes~$1$ and~$2$, updating the tables of~\cite{Eilers2025}. Bold entries were first established in~\cite{Houlberg2026} ($178$ and $112$ cuboids) and are re-certified here with vertex-critical witnesses ($142$ and $119$ cuboids, Theorem~\ref{thm:witnesses}); $\{5..8\}$ denotes $\{5,6,7,8\}$.}
+\label{tab:plates}
+\end{table}
+
+\subsection{Negative-Search Diagnostics on Remaining Open Cases}
+
+For transparency, we briefly record the exploratory (non-certified) outcomes of our searches on the remaining open cases from~\cite{Eilers2025}:
+\begin{itemize}[nosep]
+  \item \emph{Mode-$1$ plate $[3,2,1]$:} Unlike $[4,2,1]$ and $[3,3,1]$, dense local-degree searches in boxes up to $28\times 16\times 8$ did not yield a $6$-chromatic configuration in $\CG_1([3,2,1])$, whereas Theorem~\ref{thm:inherited} proves $\chi(\overline{\CC_1([3,2,1])}) = 6$. Thus $[3,2,1]$ sits directly on the boundary between inherited obstructions and interior-disjointness constraints.
+  \item \emph{Mode-$3$ domino $[2,1,1]$ (Question~6.1):} Dense searches produced $5$-chromatic configurations readily but no $6$-chromatic witness; deciding whether $\chi_3([2,1,1])$ is $5$ or $6$ remains open.
+  \item \emph{Mode-$1$ cube $[2,2,2]$ (Question~6.3):} Cyclic lattice quotients $\ZZ^3/\Lambda$ with $|\ZZ^3/\Lambda| \le 64$ and Hermite-normal-form lattices supporting the independent block $\{0,1\}^3$ did not yield an integer $7$-coloring of $\overline{\CC_1([2,2,2])}$, while Theorem~\ref{thm:fcc3} establishes $\chi_f(\overline{\CC_1([2,2,2])}) \le 27/4 = 6.75 < 7$.
+  \item \emph{Mode-$3$ plate $[5,2,1]$ (Question~6.4) and the $\chi \ge 7$ barrier:} Across all tested dimensions in modes~$1$, $2$, and~$3$ (including $[4,3,1]$, $[5,2,1]$, $[5,5,1]$, and $[2,2,2]$), no finite pairwise interior-disjoint congruent configuration requiring $7$ colors was observed; whether $\chi_3([5,2,1])$ is $6$ or lies in $\{7,\dots,24\}$---and whether $\sup \chi_\bullet > 6$---remains the central open question of the subject.
+\end{itemize}
+
+\section{Multi-Layer Verification Architecture and Scope}
+
+All enumerated certified theorems, witnesses, obstructions, and computational certificates in Theorems~\ref{thm:inherited}--\ref{thm:witnesses} are verified automatically by the read-only replay script \texttt{verify\_all.sh}, which executes four distinct layers summarized in Table~\ref{tab:layers}. Historical literature comparisons, asymptotic natural-density calculations, and the exploratory negative-search diagnostics in Section~6.4 are manuscript/diagnostic rather than replayed by \texttt{verify\_all.sh}.
+
+\begin{table}[!t]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.04}
+\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.1cm}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{11.0cm}@{}}
+\toprule
+Layer & Tooling / Kernels & Certified Scope \\
+\midrule
+Layer~1 & Pure zero-Mathlib Lean~4.36.0 & $53/53$ audited headline theorems across $7$ standalone modules ($2{,}337$ library lines, \texttt{packages=[]}, \texttt{autoImplicit=false}, \texttt{warningAsError=true}, zero \texttt{sorry}/\texttt{native\_decide}/\texttt{Float}, axioms $\subseteq \{\text{propext}, \text{Classical.choice}, \text{Quot.sound}\}$), verified across \textbf{three independent proof kernels in four runs}: \texttt{lake --wfail build}, \texttt{leanchecker --fresh}, \texttt{nanoda\_bin} ($2{,}623$ decls), and \texttt{con-ron --verified} ($2{,}422$ top-level decls; exact diff $201 = 106\text{ ctors} + 91\text{ recs} + 4\text{ quots}$). \\
+Layer~2 & Separate C++17 (\texttt{-O3} \& ASan/UBSan) and Python verifiers + Independent Dual LRAT & Bit-exact SHA-256 parity across all $10$ UNSAT CNFs ($2$ pure witnesses + $8$ inherited obstructions), exact $\omega=4$ verification (no $5$-clique), automated 1-to-1 Lean-vs-data witness table synchronization, independent dual LRAT verification (\texttt{verifiers/lrat\_check.cpp} + strict system \texttt{lrat-check}), all $261$ vertex-criticality $5$-colorings certified by both C++17 exact DSATUR and Python/CaDiCaL (distinguishing SAT/UNSAT/INCONCLUSIVE), plus $459{,}485$ finite-box analytical coloring edges (incl.\ all $(d_x,d_y,d_z)\in\{2^r,3{\cdot}2^r\}^3$, all $7$ plate regimes, and full $24$-color / $3$-axis / offsets $\{2,3,25\}$ odd+even root coverage on $[3,25,2]$) checked with zero floats and empty stderr. \\
+Layer~3 & Adversarial Tamper Suite & $91/91$ diagnostic-matched controls ($20$ positive, $71$ negative, safe under \texttt{python3 -O}): dual-LRAT rejection of truncated, bad-hint, deleted-clause, and satisfiable RAT omission-exploit proofs plus valid non-RUP and empty-hint fresh-variable RAT acceptance, strict system \texttt{c NOT VERIFIED} rejection, and optimized (\texttt{-O3}) and sanitizer (ASan/UBSan) boundary tests of bundled \texttt{lrat\_check.cpp} (\texttt{INT64\_MIN} hint and oversized \texttt{num\_vars}); C++17 and Python geometry/coloring/clique/criticality/overflow/Lean-sync mutations and live \texttt{verify\_all.sh --check-receipts-only} controls; strict axiom/NDJSON/kernel-count parsers; $17$ manifest security controls; and manifest-derived non-PDF text inventory (incl.\ \texttt{lean/lean-toolchain}) + raw/Flate/font-resource-aware \texttt{/ToUnicode} PDF hygiene scans (incl.\ split-glyph/font-switch test). \\
+Layer~4 & Deterministic Tectonic & $2/2$ bit-exact PDF reproducibility (\texttt{TZ=UTC SOURCE\_DATE\_EPOCH=1798329600}) with $0$ warnings and $0$ overfull/underfull boxes, plus pre/post \texttt{MANIFEST.sha256} continuity. \\
+\bottomrule
+\end{tabular}
+\caption{Summary of the four verification layers executed by \texttt{verify\_all.sh}.}
+\label{tab:layers}
+\vspace{-0.6em}
+\end{table}
+
+\enlargethispage{1.2\baselineskip}
+\paragraph{Explicit Scope Boundary and AI Assistance Disclosure.}
+In Layer~1 (Pure Lean~4.36.0), we kernel-check the universal slab-planarity reductions (parameterized explicitly on \texttt{PlanarRect4\allowbreak Colorable}, which bundles both planarity of integer rectangle side-contact graphs and the Four Color Theorem; neither is kernel-checked), all 4CT-free analytical upper bounds, the rescaling monotonicity embedding, the explicit $8$-fold $54$-coloring of $\overline{\CC_1([2,2,2])}$ (from which $\chi_f \le 54/8 = 27/4$ follows by Definition~\ref{def:chif}), pure and combined clique-pinned CNF soundness (\texttt{sat\_coloring\_\allowbreak cnf\_sound}, \texttt{clique\_pinned\_\allowbreak coloring\_cnf\_sound}), exact Boolean-to-semantic contact equivalence (\texttt{touchB\_iff}), and the geometry, exact edge counts, interior disjointness, and proper $6$-colorings of both witnesses. The $10$ finite UNSAT refutations are certified in Layer~2 by two independent LRAT proof checkers (standalone C++17 \texttt{lrat\_check} and system \texttt{lrat-check}), all $261$ single-vertex deletion $5$-colorings are certified by two separate Layer~2 implementations (exact C++17 DSATUR and Python/CaDiCaL), and automated Lean-vs-data witness table equality is checked in Layer~2 rather than replayed inside the Lean kernel. Frontier AI systems developed by Google, OpenAI, and Anthropic assisted in mathematical proof exploration, Lean~4 formalization, SAT/LRAT certificate engineering, verifier implementation, and manuscript drafting; the sole human author (Anders Houlberg) takes full responsibility for all claims and verification governance.
+
+{\small
+\begin{thebibliography}{9}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+
+\bibitem{Allwright2021}
+D.~Allwright, T.~Gould, J.~Gravesen, R.~Leese, and H.~G. Petersen,
+\emph{Graph colouring for office blocks},
+Mathematics in Industry Reports (2021).
+
+\bibitem{BessyGoncalvesSereni2015}
+S.~Bessy, D.~Gon\c{c}alves, and J.-S. Sereni,
+\emph{Two-floor buildings need eight colors},
+J. Graph Algorithms Appl. \textbf{19} (2015), no.~1, 1--9.
+
+\bibitem{Eilers2025}
+S.~Eilers, R.~Johansen, R.~V. Rasmussen, and C.~Thomassen,
+\emph{Chromatic numbers for contact graphs of congruent cuboids},
+arXiv:2512.19080 [math.CO], December 2025.
+
+\bibitem{Houlberg2026}
+{\raggedright A.~Houlberg,
+\emph{Machine-Checked Resolution of Open Chromatic Bounds for Congruent Axis-Aligned Cuboid Contact Graphs in $\RR^3$},
+version~1.0.0, December~25, 2026,
+Zenodo \texttt{doi:10.5281/zenodo.25623850},
+\url{https://github.com/joangorting/ainders-cuboid-chromatic-lean4}.\par}
+
+\bibitem{MagnantMartin2011}
+C.~Magnant and D.~M. Martin,
+\emph{Coloring rectangular blocks in 3-space},
+Discuss. Math. Graph Theory \textbf{31} (2011), no.~1, 161--170.
+
+\bibitem{ReedAllwright2008}
+B.~Reed and D.~Allwright,
+\emph{Painting the office},
+Mathematics-in-Industry Case Studies J. \textbf{1} (2008), 1--8.
+
+\end{thebibliography}
+}
+
+\end{document}

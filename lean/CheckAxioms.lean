@@ -1,0 +1,59 @@
+/-
+Copyright (c) 2026 Anders Houlberg. All rights reserved.
+Released under MIT license as described in the file LICENSE.
+-/
+import CuboidChromaticCert
+
+#print axioms CuboidChromaticCert.touch_symm
+#print axioms CuboidChromaticCert.touch_irrefl
+#print axioms CuboidChromaticCert.touch_implies_intDisjoint
+#print axioms CuboidChromaticCert.mode1_implies_mode2
+#print axioms CuboidChromaticCert.mode2_implies_mode3
+#print axioms CuboidChromaticCert.proper_coloring_subfamily
+#print axioms CuboidChromaticCert.slab_contains_midplane
+#print axioms CuboidChromaticCert.same_slab_projXY_intDisjoint
+#print axioms CuboidChromaticCert.same_slab_not_touchZ
+#print axioms CuboidChromaticCert.same_slab_touch_iff_sideContact2D
+#print axioms CuboidChromaticCert.same_parity_distinct_slabs_gap
+#print axioms CuboidChromaticCert.same_parity_distinct_slabs_no_touch
+#print axioms CuboidChromaticCert.fixed_height_finite_config_le_8
+#print axioms CuboidChromaticCert.slab_planarity_chi2_le_8
+#print axioms CuboidChromaticCert.slab_planarity_chi3_le_24
+#print axioms CuboidChromaticCert.slab_planarity_chi3_two_distinct_le_16
+#print axioms CuboidChromaticCert.ediv_pow2_parity_flip
+#print axioms CuboidChromaticCert.ediv_self_parity_flip
+#print axioms CuboidChromaticCert.two_adic_noncongruent_8_coloring
+#print axioms CuboidChromaticCert.two_adic_chi2_le_8
+#print axioms CuboidChromaticCert.two_adic_chi3_le_8
+#print axioms CuboidChromaticCert.two_adic_chi3_two_match_le_24
+#print axioms CuboidChromaticCert.two_adic_chi3_2_3_25_le_24
+#print axioms CuboidChromaticCert.octant_chi1_le_8
+#print axioms CuboidChromaticCert.chi2_2_1_c_le_8
+#print axioms CuboidChromaticCert.rescale_coord_add
+#print axioms CuboidChromaticCert.rescale_coord_injective
+#print axioms CuboidChromaticCert.rescale_preserves_intDisjoint
+#print axioms CuboidChromaticCert.rescale_preserves_touch
+#print axioms CuboidChromaticCert.inherited_monotonicity_coloring
+#print axioms CuboidChromaticCert.cc1_1_1_1_le_2
+#print axioms CuboidChromaticCert.cc1_2_1_1_le_3
+#print axioms CuboidChromaticCert.cc1_a_1_1_le_4
+#print axioms CuboidChromaticCert.cc1_2_2_1_le_5
+#print axioms CuboidChromaticCert.cc1_a_2_1_le_6
+#print axioms CuboidChromaticCert.cc1_a_3_1_le_7
+#print axioms CuboidChromaticCert.cc1_a_4_1_le_7
+#print axioms CuboidChromaticCert.cc1_plate_upper_classification
+#print axioms CuboidChromaticCert.cc1_1_1_1_not_1_colorable
+#print axioms CuboidChromaticCert.cc1_2_1_1_not_2_colorable
+#print axioms CuboidChromaticCert.fcc3_index_eq_iff_in_lattice
+#print axioms CuboidChromaticCert.fcc3_block_distinct
+#print axioms CuboidChromaticCert.fcc3_block_independent
+#print axioms CuboidChromaticCert.sat_coloring_cnf_sound
+#print axioms CuboidChromaticCert.clique_symmetry_breaking_sound
+#print axioms CuboidChromaticCert.clique_pinned_coloring_cnf_sound
+#print axioms CuboidChromaticCert.touchB_iff
+#print axioms CuboidChromaticCert.witness421_length
+#print axioms CuboidChromaticCert.witness421_edge_count
+#print axioms CuboidChromaticCert.witness421_valid_6col
+#print axioms CuboidChromaticCert.witness331_length
+#print axioms CuboidChromaticCert.witness331_edge_count
+#print axioms CuboidChromaticCert.witness331_valid_6col

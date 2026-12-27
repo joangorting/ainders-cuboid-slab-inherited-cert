@@ -1,0 +1,52 @@
+cff-version: 1.2.0
+message: "If you cite this formalization, exact verifier suite, or manuscript, please use the metadata below."
+title: "Universal Slab-Planarity Bounds, Complete Inherited-Coloring Classification, 2-Adic Uniformity, and Fractional and Critical Chromatic Certificates for Contact Graphs of Congruent Cuboids"
+type: software
+authors:
+  - family-names: "Houlberg"
+    given-names: "Anders"
+    orcid: "https://orcid.org/0009-0001-5943-3957"
+    email: "anders@ainders.dk"
+    affiliation: "Ainders Math Lab, Copenhagen, Denmark"
+license: MIT
+date-released: "2026-12-27"
+keywords:
+  - contact graphs
+  - congruent cuboids
+  - chromatic number
+  - fractional chromatic number
+  - 2-adic valuation
+  - slab planarity
+  - inherited coloring
+  - LRAT proof checking
+  - SAT certificates
+  - Lean 4
+references:
+  - type: software
+    title: "Machine-Checked Resolution of Open Chromatic Bounds for Congruent Axis-Aligned Cuboid Contact Graphs in R^3"
+    authors:
+      - family-names: "Houlberg"
+        given-names: "Anders"
+        orcid: "https://orcid.org/0009-0001-5943-3957"
+        affiliation: "Ainders Math Lab, Copenhagen, Denmark"
+    version: "1.0.0"
+    date-released: "2026-12-25"
+    doi: "10.5281/zenodo.25623850"
+    repository-code: "https://github.com/joangorting/ainders-cuboid-chromatic-lean4"
+    license: MIT
+  - type: article
+    title: "Chromatic numbers for contact graphs of congruent cuboids"
+    authors:
+      - family-names: "Eilers"
+        given-names: "Søren"
+      - family-names: "Johansen"
+        given-names: "Rune"
+      - family-names: "Rasmussen"
+        given-names: "Rasmus V."
+      - family-names: "Thomassen"
+        given-names: "Carsten"
+    year: 2025
+    identifiers:
+      - type: other
+        value: "arXiv:2512.19080"
+    url: "https://arxiv.org/abs/2512.19080"
